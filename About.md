@@ -9,12 +9,14 @@ Symfony Developers who want to have full controll of what happens inside the con
 1. Return an instance in the controller
 
 Example:
-> /**
->  * @Route("/candy", methods={"POST"}, name="candy")
->  */
-> public function candy(Candy $candy)
-> {
->     // do something
+```php
+/**
+ * @Route("/candy", methods={"POST"}, name="candy")
+ */
+public function candy(Candy $candy)
+{
+    // do something
 
->     return $iAmAnInstanceOfCandy;
-> }
+    return $iAmAnInstanceOfCandy;
+}
+```
