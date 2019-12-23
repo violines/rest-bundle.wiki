@@ -1,1 +1,1 @@
-[About](About.md)
+[About](https://github.com/simon-schubert/terry-api/wiki/About)
