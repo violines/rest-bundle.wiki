@@ -1,22 +1,11 @@
-TerryApi is a Symfony Bundle to create REST APIs.
+## Create a Struct
+TerryApiBundle uses a special kind of object as a PHP representation of the request or response body. See: [Create a struct](https://github.com/simon-schubert/terry-api/wiki).
 
-### Who should use TerryApi?
-Symfony Developers who want to have full controll of what happens inside the controller: after the Arguments of the Controller are resolved and before the response is created.
+## Get the request body
+To get the request Body it is necessary to declare the types of the controller properly. And tell the expected Struct or Array of Structs. See: [Get the request body](https://github.com/simon-schubert/terry-api/wiki).
 
-### How does it work?
-1. Create a PHP Class with public properties (like a Struct or DTO) and add some required annotations
-1. POST/PUT: Declare the type of a controller property with it 
-1. Return an instance in the controller
+## Return a Response
+To let TerryApiBundle create a symfony response object for you, you need to return a struct or array of structs in your controller. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki).
 
-Example:
-```php
-/**
- * @Route("/candy", methods={"POST"}, name="candy")
- */
-public function candy(Candy $candy)
-{
-    // do something
-
-    return $iAmAnInstanceOfCandy;
-}
-```
+## HTTP Headers
+The behaviour of your api can be controlled to some given extend by the consumer of the api by sending HTTP headers. See: [HTTP Headers](https://github.com/simon-schubert/terry-api/wiki).
