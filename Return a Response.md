@@ -1,16 +1,13 @@
 ## Return an instance of a Struct
-In order to return a Symfony's HTTPFoundation response object, you need to return an instance of a struct.
+By returning an instance of a struct, TerryApiBundle will be able to transform this into a Symfony Resonse object.
 
 ```php
 /**
- * @Route("/candy/{id}", methods={"GET"}, name="candy_detail")
+ * @Route("/candy/{id}", methods={"GET"}, name="candy")
  */
 public function candyDetail(int $id)
 {
-    // do something
-
-    /** @var CandyStruct $candy */
-    return $candy;
+    return new Candy();
 }
 ```
 
@@ -21,12 +18,12 @@ To return an array, you need to return an array of structs.
 /**
  * @Route("/candies", methods={"GET"}, name="candy_list")
  */
-public function candyList(int $id)
+public function candyList()
 {
     // do something
 
-    /** @var CandyStruct[] $candy */
-    return $candy;
+    /** @var Candy[] $candies */
+    return $candies;
 }
 ```
 
