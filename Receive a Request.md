@@ -5,7 +5,7 @@ Declare the type of your controller argument and you will receive an object of t
 /**
  * @Route("/candy", methods={"POST"}, name="terry_api_candy_save")
  */
-    public function candySave(Candy $candy)
+public function candySave(Candy $candy)
 {
     // do business logic with Candy
 
