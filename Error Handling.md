@@ -27,7 +27,7 @@ If a consumer of your api does not specify the Content-Type Header for a request
 ```
 
 ## Custom Errors
-If you want to send custom error messages, you can implement the HTTPErrorInterface and then your message will be automatically formated for you.
+If you want to send custom error messages, you can implement the HTTPErrorInterface for any exception and then if you throw it, your struct and HTTP status code will be transformed into a response.
 
 ```php
 <?php
