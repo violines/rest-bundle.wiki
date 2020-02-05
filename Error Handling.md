@@ -29,8 +29,22 @@ If a consumer of your api does not specify the Content-Type Header for a request
 ## Custom Errors
 If you want to send custom error messages, you can implement the HTTPErrorInterface and then your message will be automatically formated for you.
 
-```json
+```php
+<?php
+
+namespace TerryApiBundle\Exception;
+
+interface HTTPErrorInterface
 {
-    "msg": "You are not allowed to see this."
+    /**
+     * must return an Object with TerryApiBundle\Annotation\Struct annotation
+     */
+    public function getStruct(): object;
+
+    /**
+     * use the consts from Symfony\Component\HttpFoundation\Response
+     */
+    public function getHTTPStatusCode(): int;
 }
+
 ```
