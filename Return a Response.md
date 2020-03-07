@@ -29,3 +29,6 @@ public function candyList()
 
 ## Handling of special cases
 If you do not send a instance of a struct or an array of structs, the logic creating a response for you will be skipped. So you can use a custom implementation with models not having the `@Struct` annotation or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet.
+
+## Add Headers to Response
+If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.response_transform_listener`.
