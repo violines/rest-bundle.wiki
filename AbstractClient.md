@@ -12,7 +12,7 @@ Create a value object that extends TerryApiBundle\ValueObject\AbstractClient and
 ```php
 use TerryApiBundle\ValueObject\AbstractClient;
 
-class Client extends AbstractClient
+class AnonymousUser extends AbstractClient
 {
     //...
 
@@ -26,7 +26,7 @@ class Client extends AbstractClient
 /**
  * @Route("/candy/list", name="candy_list")
  */
-public function candyList(Client $client): array
+public function candyList(AnonymousUser $user): array
 {
     //...
 }
@@ -36,16 +36,25 @@ public function candyList(Client $client): array
 AbstractClient has implemented a method negotiate() which handles negotiation of preferences. This can be used to e.g. retrive the prefered language of the client.
 
 ```php
-public function getContentLanguage(): string
+//..
+
+private const LANGUAGE_ISO_MAP = [
+    'de' => 'de',
+    'en' => 'en',
+    'de-DE' => 'de',
+    'en-GB' => 'en'
+];
+
+public function getPreferredLanguage(): string
 {
     $preferredLanguage = $this->negotiate(
         $this->acceptLanguage,
         self::ACCEPT_LANGUAGE,
-        self::LANGUAGE_DEFAULTS,
-        self::LANGUAGE_AVAILABLES,
+        ['*' => 'en-GB'],
+        ['de', 'en', 'de-DE', 'en-GB'], // or array_keys(self::LANGUAGE_ISO_MAP)
     );
 
-    return self::LANGUAGE_MAP[$preferredLanguage];
+    return self::LANGUAGE_ISO_MAP[$preferredLanguage];
 }
 
 ```
