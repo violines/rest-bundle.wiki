@@ -1,10 +1,10 @@
 ## Headers
 It's possible to retrive the following header data via a type decleration in the controller:
-* 'Accept'
-* 'Accept-Charset'
-* 'Accept-Encoding'
-* 'Accept-Language'
-* 'Content-Type'
+* `'Accept'`
+* `'Accept-Charset'`
+* `'Accept-Encoding'`
+* `'Accept-Language'`
+* `'Content-Type'`
 
 ## Extend AbstractClient
 Create a value object that extends TerryApiBundle\ValueObject\AbstractClient and implement accessors. Then declare your value object as a type of an argument of your controller.
