@@ -10,6 +10,9 @@ If your controller returns an instance of a struct (or an array of structs), a S
 ## Define the content types
 The consumer of your api will need to send content relevant HTTP headers to help TerryApiBundle to determine the correct de-/serializer type for your request. See: [Content Negotiation](https://github.com/simon-schubert/terry-api/wiki/Content-Negotiation).
 
+## Configuration
+It is possible to disable parts of TerryApi's functionality to create a high level of flexibility in your app. Additionally you can configure defaults and format handling for Content Negotiation. [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
+
 ## Client Information
 You can get information like the prefered language about the consumer of your api by extending AbstractClient and declare your implementation as a type of a controller argument. See [AbstractClient](https://github.com/simon-schubert/terry-api/wiki/AbstractClient).
 
