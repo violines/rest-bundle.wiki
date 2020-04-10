@@ -2,7 +2,7 @@
 It's possible to retrive content negotiation relevant headers and symfony's locale via extending `AbstractHTTPClient` and adding your created value object as type decleration in the controller. The available protected methods to read are:
 * `accept()`
 * `acceptCharset()`
-* `acceptEncoding()'`
+* `acceptEncoding()`
 * `acceptLanguage()`
 * `contentType()`
 * `locale()`
