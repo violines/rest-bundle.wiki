@@ -14,7 +14,7 @@ The consumer of your api will need to send content relevant HTTP headers to help
 It is possible to disable parts of TerryApi's functionality to create a high level of flexibility in your app. Additionally you can configure defaults and format handling for Content Negotiation. [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
 
 ## Client Information
-You can get information like the prefered language about the consumer of your api by extending AbstractClient and declare your implementation as a type of a controller argument. See [AbstractClient](https://github.com/simon-schubert/terry-api/wiki/AbstractClient).
+You can get information like the prefered language about the consumer of your api by extending AbstractHTTPClient and declare your implementation as a type of a controller argument. See [AbstractHTTPClient](https://github.com/simon-schubert/terry-api/wiki/AbstractHTTPClient).
 
 ## Error Handling
 TerryApiBundle ships with build in error handlers for validation and to verify headers. Additionally you can also throw own HTTP exceptions by implementing an interface and they will get transformed into the requested format. See: [Error Handling](https://github.com/simon-schubert/terry-api/wiki/Error-Handling).

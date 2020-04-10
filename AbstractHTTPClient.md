@@ -1,10 +1,11 @@
 ## Headers
-It's possible to retrive the following header data via a type decleration in the controller:
-* `'Accept'`
-* `'Accept-Charset'`
-* `'Accept-Encoding'`
-* `'Accept-Language'`
-* `'Content-Type'`
+It's possible to retrive content negotiation relevant headers and symfony's locale via extending `AbstractHTTPClient` and adding your created value object as type decleration in the controller. The available protected methods to read are:
+* `accept()`
+* `acceptCharset()`
+* `acceptEncoding()'`
+* `acceptLanguage()`
+* `contentType()`
+* `locale()`
 
 ## Extend AbstractClient
 Create a value object that extends TerryApiBundle\ValueObject\AbstractClient and implement accessors. Then declare your value object as a type of an argument of your controller.
@@ -16,8 +17,8 @@ class AnonymousUser extends AbstractClient
 {
     //...
 
-    public function getAcceptLanguage():string {
-        return $this->acceptLanguage;
+    public function getLanguage(): string {
+        return $this->locale();
     }
 }
 ```
@@ -48,7 +49,7 @@ private const LANGUAGE_ISO_MAP = [
 public function getPreferredLanguage(): string
 {
     $preferredLanguage = $this->negotiate(
-        $this->acceptLanguage,
+        $this->acceptLanguage(),
         self::ACCEPT_LANGUAGE,
         ['*' => 'en-GB'],
         ['de', 'en', 'de-DE', 'en-GB'], // or array_keys(self::LANGUAGE_ISO_MAP)

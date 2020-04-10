@@ -16,7 +16,7 @@ class Candy
 TerryApiBundle relies on the symfony/serializer and symfony/validator. Therefore the regular annotations (or other configuration possibilites) can be applied.
 
 ### Typed Properties
-It is recommendet to use `@var` annotations in favor over typed properties in structs. This is mostly because before validation your body must be deserialized. If you use typed properties, you will get type errors from the serializer before the validator even can handle the requests content.
+It is recommendet to use `@var` annotations in favor over typed properties in structs. This is mostly because before validation your request's body must be deserialized. If you use typed properties, you will get type errors from the serializer before the validator even can handle the requests content.
 
 ### public vs private
 It is recommendet to use public access inside structs. The symfony/serializer can also work with private properties + setter/getter functions. But the intention of a struct is not to be a value object used inside your business logic or an entity. It rather part of the application logic and therefore factories or factorymethods should exist to create your internal models/entities from structs.

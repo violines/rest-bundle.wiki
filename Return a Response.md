@@ -1,9 +1,9 @@
 ## Return an instance of a Struct
-By returning an instance of a struct, TerryApiBundle will be able to transform this into a Symfony Resonse object.
+By returning an instance of a struct, TerryApiBundle will be able to transform this into a Symfony Response object.
 
 ```php
 /**
- * @Route("/candy/{id}", methods={"GET"}, name="candy")
+ * @Route("/candy/{id}", methods={"GET"}, name="candy_detail")
  */
 public function candyDetail(int $id)
 {
@@ -28,7 +28,7 @@ public function candyList()
 ```
 
 ## Handling of special cases
-If you do not send a instance of a struct or an array of structs, the logic creating a response for you will be skipped. So you can use a custom implementation with models not having the `@Struct` annotation or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet.
+If you do not send a instance of a struct or an array of structs, the logic creating a response for you will be skipped. So you can use a custom implementation with models not having the `@Struct` annotation or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet. If you want to disable the response listener generally, this is also possible. See: [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
 
 ## Add Headers to Response
-If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.response_transform_listener`.
+If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.response_transform_listener` where you are still able to modify the response before delivery to the client.
