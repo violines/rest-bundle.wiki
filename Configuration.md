@@ -42,7 +42,5 @@ terry_api:
         formats:
             json:
                 - 'application/json'
-            xml:
-                - 'application/xml'
         format_default: 'application/json'
 ```

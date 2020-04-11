@@ -8,12 +8,12 @@ It's possible to retrive content negotiation relevant headers and symfony's loca
 * `locale()`
 
 ## Extend AbstractClient
-Create a value object that extends TerryApiBundle\ValueObject\AbstractClient and implement accessors. Then declare your value object as a type of an argument of your controller.
+Create a value object that extends TerryApiBundle\ValueObject\AbstractHTTPClient and implement accessors. Then declare your value object as a type of an argument of your controller.
 
 ```php
-use TerryApiBundle\ValueObject\AbstractClient;
+use TerryApiBundle\ValueObject\AbstractHTTPClient;
 
-class AnonymousUser extends AbstractClient
+class AnonymousUser extends AbstractHTTPClient
 {
     //...
 
