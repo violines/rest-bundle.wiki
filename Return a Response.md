@@ -33,7 +33,7 @@ Symfony's SerializerInterface provides the possibility to provide a context arra
 ```php
 class SerializeContextSubscriber implements EventSubscriberInterface
 {
-    public function onTerryApiEventSerialze(SerializeEvent $event)
+    public function onSerialize(SerializeEvent $event)
     {
         $event->mergeToContext([AbstractObjectNormalizer::SKIP_NULL_VALUES => true]);
     }
@@ -41,7 +41,7 @@ class SerializeContextSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents()
     {
         return [
-            SerializeEvent::NAME => 'onTerryApiEventSerialze',
+            SerializeEvent::NAME => 'onSerialize',
         ];
     }
 }
