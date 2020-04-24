@@ -27,6 +27,26 @@ public function candyList()
 }
 ```
 
+## Modify Serializer Context
+Symfony's SerializerInterface provides the possibility to provide a context array. Using the Response Listeners from TerryApi you can use the TerryApiBundle\Event\SerializeEvent to provide this context. If you want for example hide `null` values in your responses, you can register a subscriber:
+
+```php
+class SerializeContextSubscriber implements EventSubscriberInterface
+{
+    public function onTerryApiEventSerialze(SerializeEvent $event)
+    {
+        $event->mergeToContext([AbstractObjectNormalizer::SKIP_NULL_VALUES => true]);
+    }
+
+    public static function getSubscribedEvents()
+    {
+        return [
+            SerializeEvent::NAME => 'onTerryApiEventSerialze',
+        ];
+    }
+}
+```
+
 ## Handling of special cases
 If you do not send a instance of a struct or an array of structs, the logic creating a response for you will be skipped. So you can use a custom implementation with models not having the `@Struct` annotation or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet. If you want to disable the response listener generally, this is also possible. See: [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
 
