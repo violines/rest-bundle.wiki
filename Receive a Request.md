@@ -27,3 +27,23 @@ public function candiesSave(Candy ...$candies): Ok
     return Ok::create();
 }
 ```
+
+## Modify Serializer Context
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Event\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target struct, you can register a subscriber like:
+
+```php
+class DeserializeContextSubscriber implements EventSubscriberInterface
+{
+    public function onDeserialize($event)
+    {
+        $event->mergeToContext([AbstractNormalizer::ALLOW_EXTRA_ATTRIBUTES => false]);
+    }
+
+    public static function getSubscribedEvents()
+    {
+        return [
+            DeserializeEvent::NAME => 'onDeserialize',
+        ];
+    }
+}
+```

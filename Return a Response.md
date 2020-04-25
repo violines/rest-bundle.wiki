@@ -28,7 +28,7 @@ public function candyList()
 ```
 
 ## Modify Serializer Context
-Symfony's SerializerInterface provides the possibility to provide a context array. Using the Response Listeners from TerryApi you can use the TerryApiBundle\Event\SerializeEvent to provide this context. If you want for example hide `null` values in your responses, you can register a subscriber:
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Response Listeners from TerryApi you can use the TerryApiBundle\Event\SerializeEvent to provide this context. If you want for example hide `null` values in your responses, you can register a subscriber like:
 
 ```php
 class SerializeContextSubscriber implements EventSubscriberInterface
