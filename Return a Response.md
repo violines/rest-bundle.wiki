@@ -5,7 +5,7 @@ By returning an instance of a struct, TerryApiBundle will be able to transform t
 /**
  * @Route("/candy/{id}", methods={"GET"}, name="candy_detail")
  */
-public function candyDetail(int $id)
+public function candyDetail(int $id): Candy
 {
     return new Candy();
 }
@@ -17,13 +17,33 @@ To return an array, you need to return an array of structs.
 ```php
 /**
  * @Route("/candies", methods={"GET"}, name="candy_list")
+ * @return Candy[]
  */
-public function candyList()
+public function candyList(): array
 {
     // do something
-
-    /** @var Candy[] $candies */
+    
     return $candies;
+}
+```
+
+## Returning Arrays with string keys
+Additionally to returning a struct or an array of structs it is possible to just return an array containing at least one string key an no structs. This is especially usefull if you have separation of read/write and e.g. want to return directly from a PDO result.
+
+```php
+/**
+ * @Route("/categories", methods={"GET"}, name="frontend_categories")
+ */
+public function categories(): array
+{
+    return [
+        [
+            'title' => 'Chocolate'
+        ],
+        [
+            'title' => 'Biscuits'
+        ]
+    ];
 }
 ```
 
