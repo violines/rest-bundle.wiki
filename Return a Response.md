@@ -11,7 +11,7 @@ public function candyDetail(int $id): Candy
 }
 ```
 
-## Handling of Arrays
+## Array of Structs
 To return an array, you need to return an array of structs.
 
 ```php
@@ -27,8 +27,8 @@ public function candyList(): array
 }
 ```
 
-## Returning Arrays with string keys
-Additionally to returning a struct or an array of structs it is possible to just return an array containing at least one string key an no structs. This is especially usefull if you have separation of read/write and e.g. want to return directly from a PDO result.
+## Associative Arrays
+It is also possible to return an associative array containing at least one string key. This is especially usefull if you have separation of read/write and e.g. want to return directly from a PDO result.
 
 ```php
 /**

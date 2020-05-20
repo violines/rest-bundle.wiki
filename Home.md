@@ -4,8 +4,8 @@ TerryApiBundle uses structs to define the PHP data structure of your request's o
 ## Transform the request body into a struct
 To transform the body of your request (e.g. as json), declare a struct as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
 
-## Transform a struct into a response
-If your controller returns an instance of a struct (or an array of structs), a Symfony response  will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).
+## Transform a struct or associative array into a response
+If your controller returns an instance of a struct (or an array of structs) or an associative array, a Symfony response  will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).
 
 ## Define the content types
 The consumer of your api will need to send content relevant HTTP headers to help TerryApiBundle to determine the correct de-/serializer type for your request. See: [Content Negotiation](https://github.com/simon-schubert/terry-api/wiki/Content-Negotiation).
