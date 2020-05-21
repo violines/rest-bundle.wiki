@@ -32,16 +32,18 @@ It is also possible to return an associative array containing at least one strin
 
 ```php
 /**
- * @Route("/categories", methods={"GET"}, name="frontend_categories")
+ * @Route("/categories", methods={"GET"}, name="categories")
  */
 public function categories(): array
 {
     return [
         [
-            'title' => 'Chocolate'
+            'title' => 'Chocolate',
+            'sorting' => 1
         ],
         [
-            'title' => 'Biscuits'
+            'title' => 'Biscuits',
+            'sorting' => 2
         ]
     ];
 }
