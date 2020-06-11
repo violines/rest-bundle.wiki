@@ -1,5 +1,5 @@
-## Structs represent your request/response body
-TerryApiBundle uses structs to define the PHP data structure of your request's or response's body. See: [Structs](https://github.com/simon-schubert/terry-api/wiki/Structs).
+## Classes represent your request/response body
+As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as DTOs, but TerryApiBundle does not make any restriction how you create your objects. If you use immutable objects, public properties or setter/getter is up to you. Important is, that you add the `@HTTPApi` Annotation. See: [HTTPApi](https://github.com/simon-schubert/terry-api/wiki/HTTPApi).
 
 ## Transform the request body into a struct
 To transform the body of your request (e.g. as json), declare a struct as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).

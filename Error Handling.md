@@ -1,5 +1,5 @@
 ## Validation
-The messages from the symfony/validation will be returned as a list of violations with a HTTP Bad Request (400) Status Code.
+The messages from the symfony/validation will be returned according to [RFC 7807](https://tools.ietf.org/html/rfc7807) including `Content-Type: application/problem+json` or `problem+xml` with a HTTP Bad Request (400) Status Code.
 
 ```json
 {
@@ -22,12 +22,14 @@ If a consumer of your api does not specify the Content-Type Header for a request
 
 ```json
 {
-    "message": "Value: application/random of Header: Content-Type is not allowed."
+    "type": "about:blank",
+    "title": "Request Header wrong",
+    "detail": "Value:  of Header: Content-Type is not allowed."
 }
 ```
 
 ## Custom Errors
-If you want to send custom error messages, you can implement the HTTPErrorInterface for any exception and then if you throw it, your struct and HTTP status code will be transformed into a response.
+If you want to send custom error messages, you can implement the HTTPErrorInterface for any exception and then if you throw it, your Content (object with `@HTTPApi` or assoc array) and HTTP status code will be transformed into a response.
 
 ```php
 <?php
@@ -37,9 +39,9 @@ namespace TerryApiBundle\Exception;
 interface HTTPErrorInterface
 {
     /**
-     * must return an Object with TerryApiBundle\Annotation\Struct annotation
+     * must return an Object with TerryApiBundle\Annotation\HTTPApi annotation
      */
-    public function getStruct(): object;
+    public function getContent(): object;
 
     /**
      * use the consts from Symfony\Component\HttpFoundation\Response

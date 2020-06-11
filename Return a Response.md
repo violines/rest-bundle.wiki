@@ -1,5 +1,4 @@
-## Return an instance of a Struct
-By returning an instance of a struct, TerryApiBundle will be able to transform this into a Symfony Response object.
+By returning an instance of a object with the `@HTTPApi` annotation (Candy in the example), TerryApiBundle will be able to transform this into a Symfony Response object.
 
 ```php
 /**
@@ -11,8 +10,8 @@ public function candyDetail(int $id): Candy
 }
 ```
 
-## Array of Structs
-To return an array, you need to return an array of structs.
+## Array of Objects
+To return an array, you need to return an array of objects with the `@HTTPApi` annotation.
 
 ```php
 /**
@@ -70,7 +69,7 @@ class SerializeContextSubscriber implements EventSubscriberInterface
 ```
 
 ## Handling of special cases
-If you do not send a instance of a struct or an array of structs, the logic creating a response for you will be skipped. So you can use a custom implementation with models not having the `@Struct` annotation or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet. If you want to disable the response listener generally, this is also possible. See: [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
+If you do not return objects with `@HTTPApi` annotation or an associative array, the logic creating a response for you will be skipped. So you can use your own listeners or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet. If you want to disable the response listeners, this is also possible. See: [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
 
 ## Add Headers to Response
-If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.response_transform_listener` where you are still able to modify the response before delivery to the client.
+If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.object_response_listener` or `terry_api.event_listener.array_response_listener` where you are still able to modify the response before delivery to the client.

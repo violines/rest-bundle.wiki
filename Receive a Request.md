@@ -1,5 +1,4 @@
-## Handling a Struct
-Declare the type of your controller argument and you will receive an object of that struct populated with the content from your request.
+Declare the type of your controller argument and you will receive your object populated with the content from your request. In the following Example Candy has the `@HTTPApi` annotation.
 
 ```php
 /**
@@ -13,8 +12,8 @@ public function candySave(Candy $candy): Ok
 }
 ```
 
-## Handling Array
-To get an array of struct from an array in your request, define the parameter with the type declaration as veriadic. Be aware, that your struct's argument needs to be the last argument, because PHP just supports the last argument to be veriadic. For reference see [RFC: variadic functions - Syntactic restrictions](https://wiki.php.net/rfc/variadics#syntactic_restrictions)
+## Array of objects
+To get an array of objects from an array in your request, define the parameter with the type declaration as veriadic. Be aware, that this argument needs to be the last argument, because PHP just supports the last argument to be veriadic. For reference see [RFC: variadic functions - Syntactic restrictions](https://wiki.php.net/rfc/variadics#syntactic_restrictions)
 
 ```php
 /**
@@ -29,7 +28,7 @@ public function candiesSave(Candy ...$candies): Ok
 ```
 
 ## Modify Serializer Context
-Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Event\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target struct, you can register a subscriber like:
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Event\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target object, you can register a subscriber like:
 
 ```php
 class DeserializeContextSubscriber implements EventSubscriberInterface

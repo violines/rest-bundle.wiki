@@ -17,7 +17,7 @@ class AnonymousUser extends AbstractHTTPClient
 {
     //...
 
-    public function getLanguage(): string {
+    public function language(): string {
         return $this->locale();
     }
 }
