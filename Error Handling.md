@@ -3,15 +3,19 @@ The messages from the symfony/validation will be returned according to [RFC 7807
 
 ```json
 {
-    "message": "The request body contains invalid values.",
+    "type": "https://symfony.com/errors/validation",
+    "title": "Validation Failed",
+    "detail": "taste: This value should be greater than or equal to 1.",
     "violations": [
         {
-            "property": "name",
-            "message": "This value should be of type string."
-        },
-        {
-            "property": "ratings[0].amountOfStars",
-            "message": "This value should be positive."
+            "propertyPath": "taste",
+            "title": "This value should be greater than or equal to 1.",
+            "parameters": {
+                "{{ value }}": "-1",
+                "{{ compared_value }}": "1",
+                "{{ compared_value_type }}": "integer"
+            },
+            "type": "urn:uuid:ea4e51d1-3342-48bd-87f1-9e672cd90cad"
         }
     ]
 }

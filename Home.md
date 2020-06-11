@@ -2,7 +2,7 @@
 As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as DTOs, but TerryApiBundle does not make any restriction how you create your objects. If you use immutable objects, public properties or setter/getter is up to you. Important is, that you add the `@HTTPApi` Annotation. See: [HTTPApi](https://github.com/simon-schubert/terry-api/wiki/HTTPApi).
 
 ## Transform the request body into a object
-To transform the body of your request (e.g. as json), declare your class annotated witg `@HTTPApi` as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
+To transform the body of your request (e.g. as json), declare your class annotated with `@HTTPApi` as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
 
 ## Transform a object or associative array into a response
 If your controller returns an instance of an `@HTTPApi` annotated class (or an array of this) or an associative array, a Symfony response will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).
