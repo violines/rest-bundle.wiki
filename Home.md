@@ -1,11 +1,11 @@
 ## Classes represent your request/response body
 As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as DTOs, but TerryApiBundle does not make any restriction how you create your objects. If you use immutable objects, public properties or setter/getter is up to you. Important is, that you add the `@HTTPApi` Annotation. See: [HTTPApi](https://github.com/simon-schubert/terry-api/wiki/HTTPApi).
 
-## Transform the request body into a struct
-To transform the body of your request (e.g. as json), declare a struct as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
+## Transform the request body into a object
+To transform the body of your request (e.g. as json), declare your class annotated witg `@HTTPApi` as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
 
-## Transform a struct or associative array into a response
-If your controller returns an instance of a struct (or an array of structs) or an associative array, a Symfony response  will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).
+## Transform a object or associative array into a response
+If your controller returns an instance of an `@HTTPApi` annotated class (or an array of this) or an associative array, a Symfony response will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).
 
 ## Define the content types
 The consumer of your api will need to send content relevant HTTP headers to help TerryApiBundle to determine the correct de-/serializer type for your request. See: [Content Negotiation](https://github.com/simon-schubert/terry-api/wiki/Content-Negotiation).
@@ -30,9 +30,9 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Exception\AuthenticationFailedException;
-use App\Struct\Candy;
-use App\Struct\Ok;
-use App\Struct\User;
+use App\DTO\Candy;
+use App\DTO\Ok;
+use App\DTO\User;
 use Symfony\Component\Routing\Annotation\Route;
 
 class CandyController
@@ -45,7 +45,7 @@ class CandyController
         $_candies = [];
 
         foreach ($this->candyRepository->findAll() as $entity) {
-            $_candies[] = $entity->toStruct();
+            $_candies[] = $entity->toDTO();
         }
 
         return $_candies;
@@ -62,7 +62,7 @@ class CandyController
             throw NotFoundException::create();
         }
 
-        return $entity->toStruct();
+        return $entity->toDTO();
     }
 
 
