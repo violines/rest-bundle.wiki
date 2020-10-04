@@ -1,9 +1,9 @@
 ## Class
-Create a PHP class and add `@HTTPApi` Annotation. TerryApiBundle relies on the symfony serializer. Therefore you can use any of it's supported ways to create or read from your objects, including constructor (immutable), public properties, setter-/getter.
+Create a PHP class and add `@HttpApi` Annotation. TerryApiBundle relies on the symfony serializer. Therefore you can use any of it's supported ways to create or read from your objects, including constructor (immutable), public properties, setter-/getter.
 
 ```php
 /**
- * @HTTPApi
+ * @TerryApiBundle\HttpApi\HttpApi
  */
 class Order
 {
@@ -19,7 +19,7 @@ TerryApiBundle relies on the symfony/serializer and symfony/validator. Therefore
 
 ```php
 /**
- * @HTTPApi
+ * @TerryApiBundle\HttpApi\HttpApi
  */
 class Order
 {

@@ -1,14 +1,14 @@
-Declare the type of your controller argument and you will receive your object populated with the content from your request. In the following Example Candy has the `@HTTPApi` annotation.
+Declare the type of your controller argument and you will receive your object populated with the content from your request. In the following Example Candy has the `@HttpApi` annotation.
 
 ```php
 /**
- * @Route("/candy", methods={"POST"}, name="terry_api_candy_save")
+ * @Route("/create_order", methods={"POST"}, name="create_order")
  */
-public function candySave(Candy $candy): Ok
+public function createOrder(Order $order): Ok
 {
-    // do business logic with Candy
+    // write implementation
 
-    return Ok::create();
+    return Ok::new();
 }
 ```
 
@@ -17,18 +17,18 @@ To get an array of objects from an array in your request, define the parameter w
 
 ```php
 /**
- * @Route("/candies", methods={"POST"}, name="terry_api_candies_save")
+ * @Route("/create_orders", methods={"POST"}, name="create_orders")
  */
-public function candiesSave(Candy ...$candies): Ok
+public function createOrders(Order ...$orders): Ok
 {
-    // do business logic with Candy[]
+    // write implementation
 
-    return Ok::create();
+    return Ok::new();
 }
 ```
 
 ## Modify Serializer Context
-Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Event\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target object, you can register a subscriber like:
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Serialize\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target object, you can register a subscriber like:
 
 ```php
 class DeserializeContextSubscriber implements EventSubscriberInterface

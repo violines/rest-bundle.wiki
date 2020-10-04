@@ -33,24 +33,24 @@ If a consumer of your api does not specify the Content-Type Header for a request
 ```
 
 ## Custom Errors
-If you want to send custom error messages, you can implement the HTTPErrorInterface for any exception and then if you throw it, your Content (object with `@HTTPApi` or assoc array) and HTTP status code will be transformed into a response.
+If you want to send custom error messages, you can implement the HTTPErrorInterface for any exception and then if you throw it, your Content (object with `@HttpApi`) and HTTP status code will be transformed into a response.
 
 ```php
 <?php
 
-namespace TerryApiBundle\Exception;
+namespace TerryApiBundle\Error;
 
 interface HTTPErrorInterface
 {
     /**
-     * must return an Object with TerryApiBundle\Annotation\HTTPApi annotation
+     * must return an Object with TerryApiBundle\HttpApi\HttpApi annotation
      */
     public function getContent(): object;
 
     /**
      * use the consts from Symfony\Component\HttpFoundation\Response
      */
-    public function getHTTPStatusCode(): int;
+    public function getStatusCode(): int;
 }
 
 ```

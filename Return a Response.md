@@ -1,55 +1,35 @@
-By returning an instance of a object with the `@HTTPApi` annotation (Candy in the example), TerryApiBundle will be able to transform this into a Symfony Response object.
+By returning an instance of a object with the `@HttpApi` annotation (Order in the example), TerryApiBundle will be able to transform this into a Symfony Response object.
 
 ```php
 /**
- * @Route("/candy/{id}", methods={"GET"}, name="candy_detail")
+ * @Route("/order/{id}", methods={"GET"}, name="order")
  */
-public function candyDetail(int $id): Candy
+public function order(int $id): Order
 {
-    return new Candy();
+    // get your object
+
+    return $order;
 }
 ```
 
 ## Array of Objects
-To return an array, you need to return an array of objects with the `@HTTPApi` annotation.
+To return an array, you need to return an array of objects with the `@HttpApi` annotation.
 
 ```php
 /**
- * @Route("/candies", methods={"GET"}, name="candy_list")
- * @return Candy[]
+ * @Route("/orders", methods={"GET"}, name="orders")
+ * @return Order[]
  */
-public function candyList(): array
+public function orders(): array
 {
-    // do something
+    // get your objects
     
-    return $candies;
-}
-```
-
-## Associative Arrays
-It is also possible to return an associative array containing at least one string key. This is especially usefull if you have separation of read/write and e.g. want to return directly from a PDO result.
-
-```php
-/**
- * @Route("/categories", methods={"GET"}, name="categories")
- */
-public function categories(): array
-{
-    return [
-        [
-            'title' => 'Chocolate',
-            'sorting' => 1
-        ],
-        [
-            'title' => 'Biscuits',
-            'sorting' => 2
-        ]
-    ];
+    return $orders;
 }
 ```
 
 ## Modify Serializer Context
-Symfony's SerializerInterface gives the possibility to provide a context array. Using the Response Listeners from TerryApi you can use the TerryApiBundle\Event\SerializeEvent to provide this context. If you want for example hide `null` values in your responses, you can register a subscriber like:
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Response Listener from TerryApi you can use the TerryApiBundle\Serialize\SerializeEvent to provide this context. If you want for example hide `null` values in your responses, you can register a subscriber like:
 
 ```php
 class SerializeContextSubscriber implements EventSubscriberInterface
@@ -69,7 +49,7 @@ class SerializeContextSubscriber implements EventSubscriberInterface
 ```
 
 ## Handling of special cases
-If you do not return objects with `@HTTPApi` annotation or an associative array, the logic creating a response for you will be skipped. So you can use your own listeners or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet. If you want to disable the response listeners, this is also possible. See: [Configuration](https://github.com/simon-schubert/terry-api/wiki/Configuration).
+If you do not return objects with `@HttpApi` annotation the logic creating a response for you will be skipped. So you can use your own listeners or create the Response manually in the controller. This is for example necessary to handle binaries, where TerryApiBundle does not have any implementation yet.
 
 ## Add Headers to Response
-If you need to manipulate the Headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.event_listener.object_response_listener` or `terry_api.event_listener.array_response_listener` where you are still able to modify the response before delivery to the client.
+If you need to manipulate the headers (or other data of the Response) be aware, that you can register listeners or subscribers to `kernel.view` after terry api's `terry_api.response.response_listener` where you are still able to modify the response before the delivery to the client.
