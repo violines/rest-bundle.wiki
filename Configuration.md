@@ -5,7 +5,7 @@ Create a file config/packages/terry_api.yaml (or your prefered configuration for
 You can define, which `formats` (mimetypes) map to which serializer result (currently json or xml are supported) and you can also specify, to which format wildcard Accept-Header entries like `*/*` or `application/*` should resolve with `format_default`.
 
 ```yaml
-    http_server:
+    serialize:
         formats:
             json:
                 - 'application/json'
