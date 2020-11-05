@@ -13,13 +13,13 @@ public function createOrder(Order $order): Ok
 ```
 
 ## Body (default)
-To populate the object by the request body, you can specify HttpApi config `requestInfoSource` or leave it out as it is the defaut:
+To populate the object by the request body, you can specify HttpApi config `requestInfoSource=HttpApi::Body` or leave it out as it is the defaut:
 
 ```php
 /**
  * @HttpApi(requestInfoSource=HttpApi::BODY)
  */
-class Order
+final class Order
 {
 }
 ```
@@ -31,7 +31,7 @@ To populate the object by the query string, you need to specify `requestInfoSour
 /**
  * @HttpApi(requestInfoSource=HttpApi::QUERY_STRING)
  */
-class Order
+final class Order
 {
 }
 ```
