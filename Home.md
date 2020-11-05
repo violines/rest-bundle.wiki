@@ -1,8 +1,8 @@
 ## Classes represent your request/response body
 As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as Command/Read or Data Transfer Objects. TerryApiBundle does not make any restriction how you user your objects in the context of your application. If you use immutable objects, public properties or setter/getter is up to you. Everything is possible as long as the serializer can work with them. Important is, that you add the `@HttpApi` Annotation. See: [HttpApi](https://github.com/simon-schubert/terry-api/wiki/HttpApi).
 
-## Transform the request body into a object
-To transform the body of your request (e.g. as json), declare your class annotated with `@HttpApi` as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
+## Transform the request body or query-string into a object
+To transform the body (e.g. as json) or query-string of your request into an object declare your class annotated with `@HttpApi` as your controller argument. See: [Receive a Request](https://github.com/simon-schubert/terry-api/wiki/Receive-a-Request).
 
 ## Transform a object or associative array into a response
 If your controller returns an instance of an `@HttpApi` annotated class (or an array of this) a Symfony response will be created for you. See: [Return a Response](https://github.com/simon-schubert/terry-api/wiki/Return-a-Response).

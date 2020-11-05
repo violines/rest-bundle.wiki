@@ -1,4 +1,4 @@
-Declare the type of your controller argument and you will receive your object populated with the content from your request. In the following Example Candy has the `@HttpApi` annotation.
+TerryApiBundle can transform the body of your request (json, xml) or the query-string `?filter_name=Chocolate&filter_price_from=100` into an object. Declare the type of your controller argument and you will receive your object populated with the content from your request. The `requestInfoSource` you specify with the `@HttpApi` annotation.
 
 ```php
 /**
@@ -12,8 +12,32 @@ public function createOrder(Order $order): Ok
 }
 ```
 
+## Body (default)
+To populate the object by the request body, you can specify HttpApi config `requestInfoSource` or leave it out as it is the defaut:
+
+```php
+/**
+ * @HttpApi(requestInfoSource=HttpApi::BODY)
+ */
+class Order
+{
+}
+```
+
+## Query String
+To populate the object by the query string, you need to specify `requestInfoSource=HttpApi::QUERY_STRING`. Because the denormalizer from symfony/serializer is used you can also rely on annotations like `@SerializedName`.
+
+```php
+/**
+ * @HttpApi(requestInfoSource=HttpApi::QUERY_STRING)
+ */
+class Order
+{
+}
+```
+
 ## Array of objects
-To get an array of objects from an array in your request, define the parameter with the type declaration as veriadic. Be aware, that this argument needs to be the last argument, because PHP just supports the last argument to be veriadic. For reference see [RFC: variadic functions - Syntactic restrictions](https://wiki.php.net/rfc/variadics#syntactic_restrictions)
+To get an array of objects from an array in your request body, define the parameter with the type declaration as veriadic. This only works for `requestInfoSource=HttpApi::BODY`. Be aware, that this argument needs to be the last argument, because PHP just supports the last argument to be veriadic. For reference see [RFC: variadic functions - Syntactic restrictions](https://wiki.php.net/rfc/variadics#syntactic_restrictions)
 
 ```php
 /**
