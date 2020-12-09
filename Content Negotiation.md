@@ -10,4 +10,4 @@ So if for example a consumer would (even if it's ridiculous) send the following 
 * `Content-Type: application/json`
 * `Accept: application/xml, */*`
 
-TerryApiBundle would try to deserialize the content of this request from json and serialize the response's body to xml.
+Violines\RestBundle would try to deserialize the content of this request from json and serialize the response's body to xml.

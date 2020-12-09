@@ -38,12 +38,12 @@ If you want to send custom error messages, you can implement the ErrorInterface 
 ```php
 <?php
 
-namespace TerryApiBundle\Error;
+namespace Violines\RestBundle\Error;
 
 interface ErrorInterface
 {
     /**
-     * must return an Object with TerryApiBundle\HttpApi\HttpApi annotation
+     * must return an Object with Violines\RestBundle\HttpApi\HttpApi annotation
      */
     public function getContent(): object;
 

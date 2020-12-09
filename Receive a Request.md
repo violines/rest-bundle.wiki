@@ -1,4 +1,4 @@
-TerryApiBundle can transform the body of your request (json, xml) or the query-string `?filter_name=Chocolate&filter_price_from=100` into an object. Declare the type of your controller argument and you will receive your object populated with the content from your request. The `requestInfoSource` you specify with the `@HttpApi` annotation.
+Violines\RestBundle can transform the body of your request (json, xml) or the query-string `?filter_name=Chocolate&filter_price_from=100` into an object. Declare the type of your controller argument and you will receive your object populated with the content from your request. The `requestInfoSource` you specify with the `@HttpApi` annotation.
 
 ```php
 /**
@@ -52,7 +52,7 @@ public function createOrders(Order ...$orders): Ok
 ```
 
 ## Modify Serializer Context
-Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the TerryApiBundle\Serialize\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target object, you can register a subscriber like:
+Symfony's SerializerInterface gives the possibility to provide a context array. Using the Argument Value Resolvers from TerryApi you can use the Violines\RestBundle\Serialize\DeserializeEvent to provide this context. If you want for example throw an exception if a property is in your json, xml, etc what is not in your target object, you can register a subscriber like:
 
 ```php
 class DeserializeContextSubscriber implements EventSubscriberInterface
