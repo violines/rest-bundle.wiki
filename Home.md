@@ -1,5 +1,5 @@
 ## Classes represent your request/response body
-As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as Command/Read or Data Transfer Objects. Violines\RestBundle does not make any restriction how you user your objects in the context of your application. If you use immutable objects, public properties or setter/getter is up to you. Everything is possible as long as the serializer can work with them. Important is, that you add the `@HttpApi` Annotation. See: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi).
+As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as Command/Read or Data Transfer Objects. Violines\RestBundle does not make any restriction how you user your objects in the context of your application. If you use immutable objects, public properties or setter/getter is up to you. Everything is possible as long as the serializer can work with them. Important is, that you add the `#[HttpApi]` Attribute or `@HttpApi` Annotation. See: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi).
 
 ## Transform the request body or query-string into a object
 To transform the body (e.g. as json) or query-string of your request into an object declare your class annotated with `@HttpApi` as your controller argument. See: [Receive a Request](https://github.com/violines/rest-bundle/wiki/Receive-a-Request).
@@ -25,9 +25,7 @@ declare(strict_types=1);
 
 namespace App\DTO;
 
-/**
- * @Violines\RestBundle\HttpApi\HttpApi
- */
+#[Violines\RestBundle\HttpApi\HttpApi]
 final class Order
 {
     public $amount;
@@ -51,32 +49,27 @@ use Symfony\Component\Routing\Annotation\Route;
 class OrderController
 {
     /**
-     * @Route("/orders", methods={"GET"}, name="orders")
      * @return Order[]
      */
-    public function orders(): array
+    #[Route('/orders', methods: ['GET'], name:'find_orders']
+    public function findOrders(): array
     {
         return $this->orderRepository->findOrders();
     }
 
-    /**
-     * @Route("/order/{id}", methods={"GET"}, name="order")
-     */
-    public function order(int $id): Order
+    #[Route('/order/{id}', methods: ['GET'], name:'find_order']
+    public function findOrder(int $id): Order
     {
         $order = $this->orderRepository->find($id);
 
         if (null === $order) {
-            throw NotFoundException::new();
+            throw NotFoundException::id($id);
         }
 
         return $order;
     }
 
-
-    /**
-     * @Route("/create_order", methods={"POST"}, name="create_order")
-     */
+    #[Route('/create_order', methods: ['POST'], name:'create_order']
     public function createOrder(Order $order): Ok
     {
         // create order
@@ -85,25 +78,14 @@ class OrderController
     }
 
     /**
-     * @Route("/create_orders", methods={"POST"}, name="create_orders")
      * @param Order[] $orders
      */
+    #[Route('/create_orders', methods: ['POST'], name:'create_orders']
     public function createOrders(Order ...$orders): Ok
     {
          // create orders
 
         return Ok::new();
-    }
-
-
-    /**
-     * @Route("/admin", methods={"POST"}, name="admin")
-     */
-    public function admin(User $user)
-    {
-        // verify user
-
-        throw AuthenticationFailedException::create();
     }
 }
 ```
