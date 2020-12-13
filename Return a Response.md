@@ -1,10 +1,8 @@
 By returning an instance of a object with the `@HttpApi` annotation (Order in the example), Violines\RestBundle will be able to transform this into a Symfony Response object.
 
 ```php
-/**
- * @Route("/order/{id}", methods={"GET"}, name="order")
- */
-public function order(int $id): Order
+#[Route('/order/{id}', methods: ['GET'], name:'find_order']
+public function findOrder(int $id): Order
 {
     // get your object
 
@@ -17,10 +15,10 @@ To return an array, you need to return an array of objects with the `@HttpApi` a
 
 ```php
 /**
- * @Route("/orders", methods={"GET"}, name="orders")
  * @return Order[]
  */
-public function orders(): array
+#[Route('/orders', methods: ['GET'], name:'find_orders']
+public function findOrders(): array
 {
     // get your objects
     

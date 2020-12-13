@@ -1,9 +1,7 @@
-Violines\RestBundle can transform the body of your request (json, xml) or the query-string `?filter_name=Chocolate&filter_price_from=100` into an object. Declare the type of your controller argument and you will receive your object populated with the content from your request. The `requestInfoSource` you specify with the `@HttpApi` annotation.
+ViolinesRestBundle can transform the body of your request (json, xml) or the query-string `?filter_name=Chocolate&filter_price_from=100` into an object. Declare the type of your controller argument and you will receive your object populated with the content from your request. The `requestInfoSource` you specify with the `#[HttpApi(requestInfoSource: HttpApi::BODY)]` attribute.
 
 ```php
-/**
- * @Route("/create_order", methods={"POST"}, name="create_order")
- */
+#[Route('/order/create', methods: ['POST'], name:'create_order']
 public function createOrder(Order $order): Ok
 {
     // write implementation
@@ -16,9 +14,7 @@ public function createOrder(Order $order): Ok
 To populate the object by the request body, you can specify HttpApi config `requestInfoSource=HttpApi::Body` or leave it out as it is the defaut:
 
 ```php
-/**
- * @HttpApi(requestInfoSource=HttpApi::BODY)
- */
+#[HttpApi(requestInfoSource: HttpApi::BODY)] 
 final class Order
 {
 }
@@ -28,9 +24,7 @@ final class Order
 To populate the object by the query string, you need to specify `requestInfoSource=HttpApi::QUERY_STRING`. Because the denormalizer from symfony/serializer is used you can also rely on annotations like `@SerializedName`.
 
 ```php
-/**
- * @HttpApi(requestInfoSource=HttpApi::QUERY_STRING)
- */
+#[HttpApi(requestInfoSource: HttpApi::QUERY_STRING)] 
 final class Order
 {
 }
@@ -40,9 +34,7 @@ final class Order
 To get an array of objects from an array in your request body, define the parameter with the type declaration as veriadic. This only works for `requestInfoSource=HttpApi::BODY`. Be aware, that this argument needs to be the last argument, because PHP just supports the last argument to be veriadic. For reference see [RFC: variadic functions - Syntactic restrictions](https://wiki.php.net/rfc/variadics#syntactic_restrictions)
 
 ```php
-/**
- * @Route("/create_orders", methods={"POST"}, name="create_orders")
- */
+#[Route('/orders/create', methods: ['POST'], name:'create_orders']
 public function createOrders(Order ...$orders): Ok
 {
     // write implementation
