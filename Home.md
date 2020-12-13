@@ -69,21 +69,21 @@ class OrderController
         return $order;
     }
 
-    #[Route('/create_order', methods: ['POST'], name:'create_order']
-    public function createOrder(Order $order): Ok
+    /**
+     * @param Order[] $orders
+     */
+    #[Route('/orders/create', methods: ['POST'], name:'create_orders']
+    public function createOrders(Order ...$orders): Ok
     {
-        // create order
+         // create orders
 
         return Ok::new();
     }
 
-    /**
-     * @param Order[] $orders
-     */
-    #[Route('/create_orders', methods: ['POST'], name:'create_orders']
-    public function createOrders(Order ...$orders): Ok
+    #[Route('/order/create', methods: ['POST'], name:'create_order']
+    public function createOrder(Order $order): Ok
     {
-         // create orders
+        // create order
 
         return Ok::new();
     }
