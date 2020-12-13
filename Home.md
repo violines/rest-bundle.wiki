@@ -51,13 +51,13 @@ class OrderController
     /**
      * @return Order[]
      */
-    #[Route('/orders', methods: ['GET'], name:'find_orders']
+    #[Route('/orders', methods: ['GET'], name: 'find_orders']
     public function findOrders(): array
     {
         return $this->orderRepository->findOrders();
     }
 
-    #[Route('/order/{id}', methods: ['GET'], name:'find_order']
+    #[Route('/order/{id}', methods: ['GET'], name: 'find_order']
     public function findOrder(int $id): Order
     {
         $order = $this->orderRepository->find($id);
@@ -72,7 +72,7 @@ class OrderController
     /**
      * @param Order[] $orders
      */
-    #[Route('/orders/create', methods: ['POST'], name:'create_orders']
+    #[Route('/orders/create', methods: ['POST'], name: 'create_orders']
     public function createOrders(Order ...$orders): Ok
     {
          // create orders
@@ -80,7 +80,7 @@ class OrderController
         return Ok::new();
     }
 
-    #[Route('/order/create', methods: ['POST'], name:'create_order']
+    #[Route('/order/create', methods: ['POST'], name: 'create_order']
     public function createOrder(Order $order): Ok
     {
         // create order
