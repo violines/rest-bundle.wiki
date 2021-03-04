@@ -87,7 +87,7 @@ final class BlockPostRepositoryFake implements BlogPostRepository
 
 ```
 
-Now we should get something like this
+Now we should get something like this:
 ```sh
 ▶ bin/phpunit
 PHPUnit 8.5.14 by Sebastian Bergmann and contributors.
@@ -108,14 +108,14 @@ Failed asserting that two arrays are equal.
 -    0 => App\View\BlogListItem Object (...)
  )
 
-/Users/Schubert/Dev/rest-bundle-blog/tests/Controller/BlogControllerTest.php:28
+BlogControllerTest.php:28
 
 FAILURES!
 Tests: 1, Assertions: 1, Failures: 1.
 
 ```
 
-Lets define the interface. We want our interface to do the actual work for us: filter the posts by the BlogFilter, so:
+Lets define the interface:
 ```php
 interface BlogPostRepository
 {
@@ -126,7 +126,7 @@ interface BlogPostRepository
 }
 ```
 
-To keep our test working, we need to write a fake for this repository, add this to your test file:
+To keep our test working, we need to write a fake for this interface, lets add this to our test file:
 ```php
 final class BlockPostRepositoryFake implements BlogPostRepository
 {
@@ -176,7 +176,7 @@ final class BlogController
 
 ```
 
-Run the test again:
+Lets run the test again:
 ```sh
 ▶ bin/phpunit
 PHPUnit 8.5.14 by Sebastian Bergmann and contributors.
@@ -220,7 +220,7 @@ final class BlogListItem
 }
 ```
 
-Now head over to a browser and try it out! (You need to provide an implementation for the interface, otherwise you will get an error from symfony.)
+Now lets head over to a browser and try it out! (We will need to provide an implementation for the interface, otherwise we'll get an error.)
 
 `/blog?query=LTS`
 ```json
@@ -231,6 +231,8 @@ Now head over to a browser and try it out! (You need to provide an implementatio
   }
 ]
 ```
+
+Congrats! You have created your first API endpoint with violines/rest-bundle.
 
 ## Classes represent your request/response body
 As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as Command/Read or Data Transfer Objects. Violines\RestBundle does not make any restriction how you user your objects in the context of your application. If you use immutable objects, public properties or setter/getter is up to you. Everything is possible as long as the serializer can work with them. Important is, that you add the `#[HttpApi]` Attribute or `@HttpApi` Annotation. See: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi).
