@@ -1,5 +1,3 @@
-# Docs
-
 ## Example: Blog List
 Lets assume we want to create a blog with a REST API. One of the endpoints will serve a filtered list of posts. How can we approach this? Lets first write a test!
 ```php
