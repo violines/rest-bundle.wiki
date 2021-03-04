@@ -152,7 +152,7 @@ final class BlockPostRepositoryFake implements BlogPostRepository
 
 ```
 
-Our test should be still red, now we can implement the controller:
+Our test should still be red and we can implement the controller:
 ```php
 final class BlogController
 {
@@ -192,7 +192,7 @@ OK (1 test, 1 assertion)
 
 YAY!!!
 
-Are we done? Almost. We need to help violines/restbundle with an Attribute or Annotation so that it knows how to its work:
+Are we done? Almost. We need to help violines/rest-bundle with an Attribute or Annotation so that it knows how to it's work:
 ```php
 #[HttpApi(requestInfoSource: 'query_string')]
 final class BlogFilter
