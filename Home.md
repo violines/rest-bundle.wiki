@@ -1,5 +1,4 @@
-# Flexibility and Independence is key
-This bundle is designed to make RESTish API developement flexible and independent. All functionality that is provided by symfony (routing, security, etc.) can be used as in any other symfony app. But the http part around your API will be delegated to the bundles.
+# Docs
 
 ## Example: Blog List
 Lets assume we want to create a blog with a REST API. One of the endpoints will serve a filtered list of posts. How can we approach this? Lets first write a test!
