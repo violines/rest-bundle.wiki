@@ -1,5 +1,5 @@
 ## Class
-Create a PHP class and add the `#[HttpApi]` Attribute. ViolinesRestBundle relies on the symfony serializer. Therefore you can use any of it's supported ways to create or read from your objects, including __construct for immutable objects, public properties or setter/getters. For PHP 7.4 install doctrine/annotations and use `@HttpApi` as Annotation.
+Create a PHP class and add the `#[HttpApi]` Attribute. Because violines/rest-bundle relies on the symfony serializer you can use any of it's supported ways to create or read from your objects, including __construct for immutable objects, public properties or setter/getters. For PHP 7.4 install doctrine/annotations and use `@HttpApi` as Annotation.
 
 ```php
 #[Violines\RestBundle\HttpApi\HttpApi]

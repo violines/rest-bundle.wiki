@@ -249,7 +249,7 @@ When you declare `BlogFilter` as a controller argument, violines/rest-bundle kno
 
 And as you returned also an object with the `HttpApi` Attribute, violines/rest-bundle knows that you want it to transform this into a response. Check: [Return a Response](https://github.com/violines/rest-bundle/wiki/Return-a-Response).
 
-> violones/rest-bundle implements a technique called content-negotation to determine the right content type. [Content Negotiation](https://github.com/violines/rest-bundle/wiki/Content-Negotiation).
+violones/rest-bundle implements a technique called `content negotation` to determine the right content-type. More: [Content Negotiation](https://github.com/violines/rest-bundle/wiki/Content-Negotiation).
 
 ## Configuration
 Create a file config/packages/violines_rest.yaml (or your prefered configuration format):

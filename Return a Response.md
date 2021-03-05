@@ -1,5 +1,4 @@
-By returning an instance of a object with the `@HttpApi` annotation (Order in the example), Violines\RestBundle will be able to transform this into a Symfony Response object.
-
+If you return an instance of an object with `#[HttpApi]` or `@HttpApi` from a controller violines/rest-bundle will transform this into a Symfony Response object:
 ```php
 #[Route('/order/{id}', methods: ['GET'], name:'find_order']
 public function findOrder(int $id): Order
@@ -7,6 +6,13 @@ public function findOrder(int $id): Order
     // get your object
 
     return $order;
+}
+
+#[Violines\RestBundle\HttpApi\HttpApi]
+class Order
+{
+    public $amount;
+    public $articles;
 }
 ```
 
