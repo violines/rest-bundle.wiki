@@ -9,7 +9,7 @@ final class BlogControllerTest extends TestCase
             new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')
         ];
 
-        $controller = new BlogController(new BlockPostRepositoryFake($posts));
+        $controller = new BlogController(new BlogPostRepositoryFake($posts));
         $blogFilter = new BlogFilter('PHP');
 
         $controllerResult = $controller->list($blogFilter);
@@ -71,7 +71,7 @@ interface BlogPostRepository
 {
 }
 
-final class BlockPostRepositoryFake implements BlogPostRepository
+final class BlogPostRepositoryFake implements BlogPostRepository
 {
     private $posts = [];
 
@@ -124,7 +124,7 @@ interface BlogPostRepository
 
 To keep our test working, we need to write a fake for this interface, lets add this to our test file:
 ```php
-final class BlockPostRepositoryFake implements BlogPostRepository
+final class BlogPostRepositoryFake implements BlogPostRepository
 {
     private $posts = [];
 
