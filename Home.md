@@ -1,4 +1,3 @@
-## Example: Blog List
 Lets assume we want to create a blog with a REST API. One of the endpoints will serve a filtered list of posts. How can we approach this? Lets first write a test!
 ```php
 final class BlogControllerTest extends TestCase
@@ -216,8 +215,10 @@ final class BlogListItem
     }
 }
 ```
+> violines/rest-bundle requires the `#[HttpApi]` Attribute or `@HttpApi` Annotation. For more details check: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi)
 
-Now lets head over to a browser and try it out! (We will need to provide an implementation for the interface, otherwise we'll get an error.)
+
+Now lets head over to a tool that sends an empty `Accept` header or `application/json` and try it out! (We will need to provide an implementation for the interface, otherwise we'll get an error.)
 
 `/blog?query=LTS`
 ```json
@@ -231,17 +232,24 @@ Now lets head over to a browser and try it out! (We will need to provide an impl
 
 Congrats! You have created your first API endpoint with violines/rest-bundle.
 
-## Classes represent your request/response body
-As a part of your API-definition you will use PHP classes to represent the body of your HTTP requests and responses. Those are often referred to as Command/Read or Data Transfer Objects. Violines\RestBundle does not make any restriction how you user your objects in the context of your application. If you use immutable objects, public properties or setter/getter is up to you. Everything is possible as long as the serializer can work with them. Important is, that you add the `#[HttpApi]` Attribute or `@HttpApi` Annotation. See: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi).
+Now change the `Accept` header or `application/xml` and try again:
+`/blog?query=LTS`
+```xml
+<?xml version="1.0"?>
+<response>
+  <item key="0">
+    <title>Supports Symfony 4.4 + 5</title>
+    <content>LTS support included</content>
+  </item>
+</response>
+```
 
-## Transform the request body or query-string into a object
-To transform the body (e.g. as json) or query-string of your request into an object declare your class with `#[HttpApi]` as your controller argument. See: [Receive a Request](https://github.com/violines/rest-bundle/wiki/Receive-a-Request).
-    
-## Transform a object into a response
-If your controller returns an instance of class with `#[HttpApi]` (or an array of this) a Symfony response will be created for you. See: [Return a Response](https://github.com/violines/rest-bundle/wiki/Return-a-Response).
+## How does this work?
+When you declare `BlogFilter` as a controller argument, violines/rest-bundle knows from it's attribute that it needs to read from the query string. It is also possible to resolve the content body of a POST or PUT request this way. For more see: [Receive a Request](https://github.com/violines/rest-bundle/wiki/Receive-a-Request).
 
-## Define the content types
-The consumer of your api will need to send content relevant HTTP headers to help Violines\RestBundle to determine the correct de-/serializer type for your request. See: [Content Negotiation](https://github.com/violines/rest-bundle/wiki/Content-Negotiation).
+And as you returned also an object with the `HttpApi` Attribute, violines/rest-bundle knows that you want it to transform this into a response. Check: [Return a Response](https://github.com/violines/rest-bundle/wiki/Return-a-Response).
+
+> violones/rest-bundle implements a technique called content-negotation to determine the right content type. [Content Negotiation](https://github.com/violines/rest-bundle/wiki/Content-Negotiation).
 
 ## Configuration
 You can configure defaults and format handling for Content Negotiation. [Configuration](https://github.com/violines/rest-bundle/wiki/Configuration).
