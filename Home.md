@@ -252,7 +252,19 @@ And as you returned also an object with the `HttpApi` Attribute, violines/rest-b
 > violones/rest-bundle implements a technique called content-negotation to determine the right content type. [Content Negotiation](https://github.com/violines/rest-bundle/wiki/Content-Negotiation).
 
 ## Configuration
-You can configure defaults and format handling for Content Negotiation. [Configuration](https://github.com/violines/rest-bundle/wiki/Configuration).
+Create a file config/packages/violines_rest.yaml (or your prefered configuration format):
+```yaml
+violines_rest:
+    serialize:
+        formats:
+            json:
+                - 'application/json'
+            xml:
+                - 'application/xml'
+                - 'text/html'
+        format_default: 'application/json'
+```
+> You can define, which `formats` (mimetypes) map to which serializer result (currently json or xml are supported) and you can also specify, to which format wildcard Accept-Header entries like `*/*` or `application/*` should resolve with `format_default`.
 
 ## Error Handling
 Violines\RestBundle ships with build in error handlers for validation and to verify headers. Additionally you can also throw own HTTP exceptions by implementing an interface and they will get transformed into the requested format. See: [Error Handling](https://github.com/violines/rest-bundle/wiki/Error-Handling).
