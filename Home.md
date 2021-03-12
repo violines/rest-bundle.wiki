@@ -26,7 +26,7 @@ To make the test executable but red, we need a couple of classes
 ```php
 final class BlogController
 {
-    private $blogPostRepository;
+    private BlogPostRepository $blogPostRepository;
 
     public function __construct(BlogPostRepository $blogPostRepository)
     {
@@ -46,7 +46,7 @@ final class BlogController
 
 final class BlogFilter
 {
-    public $query;
+    public string $query;
 
     public function __construct(string $query)
     {
@@ -56,9 +56,9 @@ final class BlogFilter
 
 final class BlogListItem
 {
-    public $title;
+    public string $title;
 
-    public $content;
+    public string $content;
 
     public function __construct(string $title, string $content)
     {
@@ -73,7 +73,7 @@ interface BlogPostRepository
 
 final class BlogPostRepositoryFake implements BlogPostRepository
 {
-    private $posts = [];
+    private array $posts = [];
 
     public function __construct(array $posts)
     {
@@ -116,7 +116,7 @@ Lets define the interface:
 interface BlogPostRepository
 {
     /**
-     * @return BlogListItem
+     * @return BlogListItem[]
      */
     public function findPosts(?BlogFilter $filter): array;
 }
@@ -126,7 +126,7 @@ To keep our test working, we need to write a fake for this interface, lets add t
 ```php
 final class BlogPostRepositoryFake implements BlogPostRepository
 {
-    private $posts = [];
+    private array $posts = [];
 
     public function __construct(array $posts)
     {
@@ -152,7 +152,7 @@ Our test should still be red and we can implement the controller:
 ```php
 final class BlogController
 {
-    private $blogPostRepository;
+    private BlogPostRepository $blogPostRepository;
 
     public function __construct(BlogPostRepository $blogPostRepository)
     {
@@ -193,7 +193,7 @@ Are we done? Almost. We need to help violines/rest-bundle with an Attribute or A
 #[HttpApi(requestInfoSource: 'query_string')]
 final class BlogFilter
 {
-    public $query;
+    public string $query;
 
     public function __construct(string $query)
     {
@@ -204,9 +204,9 @@ final class BlogFilter
 #[HttpApi]
 final class BlogListItem
 {
-    public $title;
+    public string $title;
 
-    public $content;
+    public string $content;
 
     public function __construct(string $title, string $content)
     {
