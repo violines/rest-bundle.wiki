@@ -133,6 +133,9 @@ final class BlogPostRepositoryFake implements BlogPostRepository
         $this->posts = $posts;
     }
 
+    /**
+     * @return BlogListItem[]
+     */
     public function findPosts(?BlogFilter $blogFilter): array
     {
         $filtered = [];
