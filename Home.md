@@ -1,4 +1,19 @@
-Lets assume we want to create a blog with a REST API. One of the endpoints will serve a filtered list of posts. How can we approach this? Lets first write a test!
+Lets assume we want to create a blog with a REST API. One of the endpoints will serve a filtered list of posts. How can we approach this?
+
+Lets create a project a symfony project:
+`composer create-project symfony/skeleton rest-blog`
+
+Lets see if it works:
+`cd rest-blog/public`
+`php -S localhost:8080`
+
+Lets install needed dependencies:
+`cd ..`
+`composer req test --dev`
+`composer req violines/rest-bundle serializer-pack`
+
+ And now: lets write a test!
+
 ```php
 final class BlogControllerTest extends TestCase
 {
