@@ -245,7 +245,7 @@ final class BlogListItem
 > violines/rest-bundle requires the `#[HttpApi]` Attribute or `@HttpApi` Annotation. For more details check: [HttpApi](https://github.com/violines/rest-bundle/wiki/HttpApi)
 
 
-Now lets head over to a tool that sends an empty `Accept` header or `application/json` and try it out! (We will need to provide an implementation for the interface, otherwise we'll get an error.)
+Now lets head over to a tool that sends an empty `Accept` header or `application/json` and try it out! (We will need to provide an implementation for the interface(see further below), otherwise we'll get an error.)
 
 `/blog?query=LTS`
 ```json
@@ -269,6 +269,37 @@ Now change the `Accept` header or `application/xml` and try again:
     <content>LTS support included</content>
   </item>
 </response>
+```
+
+A repository implementation can look like this:
+```php
+final class BlogPostMemoryRepository implements BlogPostRepository
+{
+    /**
+     * @return BlogListItem[]
+     */
+    public function findPosts(?BlogFilter $blogFilter): array
+    {
+        $posts = [
+            new BlogListItem('Supports Symfony 4.4 + 5', 'LTS support included'),
+            new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')
+        ];
+
+        if (!$blogFilter instanceof BlogFilter) {
+            return $posts;
+        }
+
+        $filtered = [];
+        foreach ($posts as $post) {
+            if ('' === $blogFilter->query || strpos($post->title . $post->content, $blogFilter->query) !== false) {
+                $filtered[] = $post;
+            }
+        }
+
+        return $filtered;
+    }
+}
+
 ```
 
 ## How does this work?
