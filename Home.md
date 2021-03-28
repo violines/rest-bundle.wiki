@@ -76,6 +76,11 @@ final class BlogFilter
     {
         $this->query = $query;
     }
+
+    public static function fromDefaults()
+    {
+        return new self('');
+    }
 }
 
 final class BlogListItem
@@ -142,7 +147,7 @@ interface BlogPostRepository
     /**
      * @return BlogListItem[]
      */
-    public function findPosts(?BlogFilter $filter): array;
+    public function findPosts(BlogFilter $filter): array;
 }
 ```
 
@@ -160,7 +165,7 @@ final class BlogPostRepositoryFake implements BlogPostRepository
     /**
      * @return BlogListItem[]
      */
-    public function findPosts(?BlogFilter $blogFilter): array
+    public function findPosts(BlogFilter $blogFilter): array
     {
         $filtered = [];
         foreach ($this->posts as $post) {
@@ -193,6 +198,8 @@ final class BlogController
      */
     public function list(BlogFilter $blogFilter = null): array
     {
+        $blogFilter ??= BlogFilter::fromDefaults();
+
         return $this->blogPostRepository->findPosts($blogFilter);
     }
 }
@@ -278,16 +285,12 @@ final class BlogPostMemoryRepository implements BlogPostRepository
     /**
      * @return BlogListItem[]
      */
-    public function findPosts(?BlogFilter $blogFilter): array
+    public function findPosts(BlogFilter $blogFilter): array
     {
         $posts = [
             new BlogListItem('Supports Symfony 4.4 + 5', 'LTS support included'),
             new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')
         ];
-
-        if (!$blogFilter instanceof BlogFilter) {
-            return $posts;
-        }
 
         $filtered = [];
         foreach ($posts as $post) {
