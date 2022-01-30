@@ -29,8 +29,8 @@ final class BlogControllerTest extends TestCase
     public function testShouldList(): void
     {
         $posts = [
-            new BlogListItem('Supports Symfony 4.4 + 5', 'LTS support included'),
-            new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')
+            new BlogListItem('Supports Symfony 5.4 + 6', 'LTS support included'),
+            new BlogListItem('PHP ^8.0', 'Requires at least 8.0')
         ];
 
         $controller = new BlogController(new BlogPostRepositoryFake($posts));
@@ -39,7 +39,7 @@ final class BlogControllerTest extends TestCase
         $controllerResult = $controller->list($blogFilter);
 
         self::assertEquals(
-            [new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')],
+            [new BlogListItem('PHP ^8.0', 'Requires at least 8.0')],
             $controllerResult
         );
     }
@@ -258,7 +258,7 @@ Now lets head over to a tool that sends an empty `Accept` header or `application
 ```json
 [
   {
-    "title": "Supports Symfony 4.4 + 5",
+    "title": "Supports Symfony 5.4 + 6",
     "content": "LTS support included."
   }
 ]
@@ -272,7 +272,7 @@ Now change the `Accept` header or `application/xml` and try again:
 <?xml version="1.0"?>
 <response>
   <item key="0">
-    <title>Supports Symfony 4.4 + 5</title>
+    <title>Supports Symfony 5.4 + 6</title>
     <content>LTS support included</content>
   </item>
 </response>
@@ -288,8 +288,8 @@ final class BlogPostMemoryRepository implements BlogPostRepository
     public function findPosts(BlogFilter $blogFilter): array
     {
         $posts = [
-            new BlogListItem('Supports Symfony 4.4 + 5', 'LTS support included'),
-            new BlogListItem('PHP 7.4 and 8.0', 'Requires at least 7.4.')
+            new BlogListItem('Supports Symfony 5.4 + 6', 'LTS support included'),
+            new BlogListItem('PHP ^8.0', 'Requires at least 8.0')
         ];
 
         $filtered = [];
